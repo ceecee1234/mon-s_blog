@@ -1,0 +1,886 @@
+/* 响应式设计 - 银发时光 */
+
+/* 平板设备 (768px - 1024px) */
+@media screen and (max-width: 1024px) {
+    :root {
+        --font-size-small: 15px;
+        --font-size-medium: 17px;
+        --font-size-large: 19px;
+        --font-size-xlarge: 22px;
+        --font-size-xxlarge: 26px;
+    }
+    
+    .header .container {
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+    
+    .nav ul {
+        gap: var(--spacing-md);
+    }
+    
+    .welcome-banner {
+        padding: var(--spacing-xl);
+    }
+    
+    .articles-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: var(--spacing-lg);
+    }
+    
+    .albums-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+    
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .profile-stats {
+        justify-content: center;
+    }
+    
+    .income-summary {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+    
+    .table-header,
+    .table-row {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        font-size: var(--font-size-small);
+    }
+}
+
+/* 手机设备 (< 768px) */
+@media screen and (max-width: 768px) {
+    :root {
+        --font-size-small: 14px;
+        --font-size-medium: 16px;
+        --font-size-large: 18px;
+        --font-size-xlarge: 20px;
+        --font-size-xxlarge: 24px;
+        
+        --spacing-xs: 4px;
+        --spacing-sm: 8px;
+        --spacing-md: 12px;
+        --spacing-lg: 16px;
+        --spacing-xl: 24px;
+        --spacing-xxl: 32px;
+    }
+    
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+    
+    /* 头部调整 */
+    .header .container {
+        flex-wrap: wrap;
+    }
+    
+    .logo {
+        flex: 1;
+    }
+    
+    .logo h1 {
+        font-size: var(--font-size-xlarge);
+    }
+    
+    .nav {
+        display: none;
+        width: 100%;
+        order: 3;
+    }
+    
+    .nav.active {
+        display: block;
+    }
+    
+    .nav ul {
+        flex-direction: column;
+        gap: 0;
+        padding: var(--spacing-md) 0;
+    }
+    
+    .nav a {
+        padding: var(--spacing-md);
+        border-radius: 0;
+    }
+    
+    .user-actions {
+        order: 2;
+    }
+    
+    .menu-toggle {
+        display: block;
+        order: 1;
+    }
+    
+    /* 欢迎横幅 */
+    .welcome-banner {
+        flex-direction: column;
+        padding: var(--spacing-lg);
+        text-align: center;
+    }
+    
+    .welcome-text {
+        margin-bottom: var(--spacing-lg);
+    }
+    
+    .welcome-text h2 {
+        font-size: var(--font-size-xlarge);
+    }
+    
+    .welcome-text p {
+        font-size: var(--font-size-medium);
+    }
+    
+    .welcome-image {
+        width: 100%;
+    }
+    
+    /* 分类标签 */
+    .category-tags {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: var(--spacing-sm);
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .tag {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    
+    /* 文章网格 */
+    .articles-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+    
+    .article-card {
+        margin: 0 var(--spacing-xs);
+    }
+    
+    .article-image {
+        height: 180px;
+    }
+    
+    .article-content {
+        padding: var(--spacing-md);
+    }
+    
+    .article-content h3 {
+        font-size: var(--font-size-medium);
+    }
+    
+    .article-meta {
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+    
+    .article-actions {
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+    }
+    
+    /* 写文章页面 */
+    .write-container {
+        padding: var(--spacing-lg);
+    }
+    
+    .write-header {
+        flex-direction: column;
+        gap: var(--spacing-md);
+        text-align: center;
+    }
+    
+    .write-actions {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .image-upload {
+        flex-direction: column;
+    }
+    
+    .image-preview {
+        width: 100%;
+        height: 200px;
+    }
+    
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* 相册页面 */
+    .albums-header {
+        flex-direction: column;
+        gap: var(--spacing-md);
+        text-align: center;
+    }
+    
+    .albums-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .upload-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* 个人中心 */
+    .profile-header {
+        padding: var(--spacing-lg);
+    }
+    
+    .profile-avatar img {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .profile-info h2 {
+        font-size: var(--font-size-xlarge);
+    }
+    
+    .profile-stats {
+        gap: var(--spacing-lg);
+    }
+    
+    .stat-number {
+        font-size: var(--font-size-large);
+    }
+    
+    .profile-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .tab-btn {
+        flex: none;
+        width: calc(50% - var(--spacing-xs));
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: var(--font-size-small);
+    }
+    
+    .article-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-md);
+    }
+    
+    .article-thumbnail {
+        width: 100%;
+        height: 150px;
+        margin-right: 0;
+    }
+    
+    .article-info {
+        width: 100%;
+    }
+    
+    .article-meta {
+        flex-wrap: wrap;
+    }
+    
+    .article-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    /* 收入仪表板 */
+    .income-summary {
+        grid-template-columns: 1fr;
+    }
+    
+    .income-card {
+        padding: var(--spacing-md);
+    }
+    
+    .income-amount {
+        font-size: var(--font-size-xlarge);
+    }
+    
+    .income-table {
+        overflow-x: auto;
+    }
+    
+    .table-header,
+    .table-row {
+        grid-template-columns: 100px 100px 100px 100px;
+        font-size: var(--font-size-small);
+        padding: var(--spacing-sm);
+    }
+    
+    .chart-container {
+        height: 200px;
+        padding: var(--spacing-md);
+    }
+    
+    /* 设置表单 */
+    .settings-form {
+        padding: var(--spacing-lg);
+    }
+    
+    .font-size-control {
+        flex-wrap: wrap;
+    }
+    
+    .btn-font-size {
+        flex: 1;
+        min-width: calc(50% - var(--spacing-xs));
+    }
+    
+    /* 底部 */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+    
+    .footer-section {
+        text-align: center;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    /* 模态框 */
+    .modal-content {
+        width: 95%;
+        margin: var(--spacing-md);
+    }
+    
+    .share-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 小手机设备 (< 480px) */
+@media screen and (max-width: 480px) {
+    :root {
+        --font-size-small: 13px;
+        --font-size-medium: 15px;
+        --font-size-large: 17px;
+        --font-size-xlarge: 19px;
+        --font-size-xxlarge: 22px;
+    }
+    
+    .header .container {
+        padding: var(--spacing-sm);
+    }
+    
+    .logo h1 {
+        font-size: var(--font-size-large);
+    }
+    
+    .logo p {
+        display: none;
+    }
+    
+    .user-actions .btn {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: var(--font-size-small);
+    }
+    
+    .welcome-banner {
+        padding: var(--spacing-md);
+    }
+    
+    .welcome-text h2 {
+        font-size: var(--font-size-large);
+    }
+    
+    .welcome-text p {
+        font-size: var(--font-size-small);
+    }
+    
+    .welcome-text .btn {
+        width: 100%;
+    }
+    
+    .category-filter h3 {
+        font-size: var(--font-size-medium);
+    }
+    
+    .article-image {
+        height: 150px;
+    }
+    
+    .article-content h3 {
+        font-size: var(--font-size-medium);
+    }
+    
+    .excerpt {
+        -webkit-line-clamp: 2;
+    }
+    
+    .write-header h2 {
+        font-size: var(--font-size-large);
+    }
+    
+    .write-actions .btn {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: var(--font-size-small);
+    }
+    
+    .editor-toolbar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .toolbar-btn {
+        padding: var(--spacing-xs);
+        font-size: var(--font-size-small);
+    }
+    
+    .albums-header h2 {
+        font-size: var(--font-size-large);
+    }
+    
+    .album-cover {
+        height: 150px;
+    }
+    
+    .album-info h3 {
+        font-size: var(--font-size-medium);
+    }
+    
+    .profile-avatar img {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .profile-info h2 {
+        font-size: var(--font-size-large);
+    }
+    
+    .profile-info p {
+        font-size: var(--font-size-small);
+    }
+    
+    .profile-stats {
+        gap: var(--spacing-md);
+    }
+    
+    .stat-number {
+        font-size: var(--font-size-medium);
+    }
+    
+    .tab-btn {
+        width: 100%;
+        font-size: var(--font-size-small);
+    }
+    
+    .article-thumbnail {
+        height: 120px;
+    }
+    
+    .income-card h3 {
+        font-size: var(--font-size-small);
+    }
+    
+    .income-amount {
+        font-size: var(--font-size-large);
+    }
+    
+    .table-header,
+    .table-row {
+        grid-template-columns: 80px 80px 80px 80px;
+        font-size: 12px;
+    }
+    
+    .footer-section h3 {
+        font-size: var(--font-size-medium);
+    }
+    
+    .footer-section ul a {
+        font-size: 13px;
+    }
+    
+    .modal-header h3 {
+        font-size: var(--font-size-medium);
+    }
+    
+    .qrcode-container img {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .login-tips p {
+        font-size: var(--font-size-small);
+    }
+    
+    .share-option {
+        padding: var(--spacing-md);
+    }
+    
+    .share-option i {
+        font-size: 24px;
+    }
+    
+    .share-option span {
+        font-size: 12px;
+    }
+}
+
+/* 超小手机设备 (< 360px) */
+@media screen and (max-width: 360px) {
+    .header .container {
+        padding: var(--spacing-xs);
+    }
+    
+    .logo h1 {
+        font-size: var(--font-size-medium);
+    }
+    
+    .menu-toggle {
+        font-size: var(--font-size-large);
+    }
+    
+    .welcome-text h2 {
+        font-size: var(--font-size-medium);
+    }
+    
+    .category-tags {
+        gap: var(--spacing-xs);
+    }
+    
+    .tag {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: 12px;
+    }
+    
+    .article-content {
+        padding: var(--spacing-sm);
+    }
+    
+    .article-content h3 {
+        font-size: var(--font-size-small);
+    }
+    
+    .excerpt {
+        font-size: 12px;
+    }
+    
+    .article-actions button {
+        font-size: 12px;
+    }
+    
+    .write-container {
+        padding: var(--spacing-md);
+    }
+    
+    .upload-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-sm);
+    }
+    
+    .upload-item {
+        aspect-ratio: 1;
+    }
+    
+    .profile-header {
+        padding: var(--spacing-md);
+    }
+    
+    .profile-avatar img {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .btn-edit-avatar {
+        width: 24px;
+        height: 24px;
+        font-size: 12px;
+    }
+    
+    .profile-info h2 {
+        font-size: var(--font-size-medium);
+    }
+    
+    .stat-number {
+        font-size: var(--font-size-small);
+    }
+    
+    .income-summary {
+        gap: var(--spacing-sm);
+    }
+    
+    .income-card {
+        padding: var(--spacing-sm);
+    }
+    
+    .income-amount {
+        font-size: var(--font-size-medium);
+    }
+    
+    .table-header,
+    .table-row {
+        grid-template-columns: 70px 70px 70px 70px;
+        font-size: 11px;
+    }
+    
+    .footer-content {
+        gap: var(--spacing-md);
+    }
+    
+    .footer-section {
+        padding: 0 var(--spacing-sm);
+    }
+}
+
+/* 横屏模式 */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+    .welcome-banner {
+        flex-direction: row;
+        padding: var(--spacing-lg);
+    }
+    
+    .welcome-text {
+        flex: 1;
+        margin-bottom: 0;
+        margin-right: var(--spacing-lg);
+    }
+    
+    .welcome-image {
+        flex: 1;
+    }
+    
+    .welcome-image img {
+        max-height: 200px;
+    }
+    
+    .modal-content {
+        max-height: 95vh;
+    }
+    
+    .qrcode-container img {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+/* 高分辨率屏幕 */
+@media screen and (-webkit-min-device-pixel-ratio: 2), 
+       screen and (min-resolution: 192dpi) {
+    .article-image img,
+    .album-cover img,
+    .profile-avatar img,
+    .share-image img {
+        image-rendering: -webkit-optimize-contrast;
+    }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+    .btn:hover {
+        transform: none;
+        box-shadow: none;
+    }
+    
+    .article-card:hover {
+        transform: none;
+        box-shadow: 0 4px 15px var(--shadow-color);
+    }
+    
+    .album-card:hover {
+        transform: none;
+    }
+    
+    .share-option:hover {
+        transform: none;
+    }
+    
+    .toolbar-btn:hover {
+        background-color: transparent;
+        color: var(--text-color);
+    }
+    
+    .tag:hover {
+        background-color: var(--bg-white);
+        border-color: var(--border-color);
+        color: var(--text-color);
+    }
+    
+    .tag:active {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        color: white;
+    }
+}
+
+/* 打印样式 */
+@media print {
+    .header,
+    .footer,
+    .user-actions,
+    .menu-toggle,
+    .article-actions,
+    .load-more,
+    .welcome-banner,
+    .category-filter,
+    .albums-header,
+    .photo-upload,
+    .profile-tabs,
+    .income-summary,
+    .income-charts,
+    .settings-form {
+        display: none !important;
+    }
+    
+    .main-content {
+        padding: 0;
+    }
+    
+    .article-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+    }
+    
+    .article-image {
+        height: 150px;
+    }
+    
+    .article-content {
+        padding: 10px;
+    }
+    
+    .article-content h3 {
+        font-size: 18px;
+    }
+    
+    .excerpt {
+        -webkit-line-clamp: unset;
+        overflow: visible;
+    }
+    
+    .article-meta {
+        font-size: 12px;
+    }
+    
+    .albums-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .album-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    
+    .album-cover {
+        height: 150px;
+    }
+    
+    .profile-header {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    
+    .income-dashboard {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    
+    .income-table {
+        border: 1px solid #ccc;
+    }
+    
+    .table-header {
+        background-color: #f0f0f0;
+        color: #333;
+    }
+}
+
+/* 无障碍优化 */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+    :root {
+        --text-color: #000000;
+        --text-light: #333333;
+        --text-lighter: #666666;
+        --border-color: #000000;
+        --shadow-color: rgba(0, 0, 0, 0.3);
+    }
+    
+    .btn-primary {
+        background-color: #0000cc;
+    }
+    
+    .btn-wechat {
+        background-color: #006600;
+    }
+    
+    .tag.active {
+        background-color: #0000cc;
+        border-color: #0000cc;
+    }
+    
+    .nav a.active {
+        background-color: #0000cc;
+    }
+}
+
+/* 暗色模式 (可选) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text-color: #ffffff;
+        --text-light: #cccccc;
+        --text-lighter: #999999;
+        --bg-color: #1a1a1a;
+        --bg-white: #2d2d2d;
+        --border-color: #444444;
+        --shadow-color: rgba(0, 0, 0, 0.3);
+    }
+    
+    .header {
+        background-color: #2d2d2d;
+    }
+    
+    .article-card,
+    .album-card,
+    .write-container,
+    .income-dashboard,
+    .settings-form,
+    .articles-list,
+    .photo-upload {
+        background-color: #2d2d2d;
+    }
+    
+    .upload-area,
+    .share-card,
+    .income-card,
+    .setting-item,
+    .login-tips {
+        background-color: #1a1a1a;
+    }
+    
+    .editor-toolbar {
+        background-color: #1a1a1a;
+    }
+    
+    .modal-content {
+        background-color: #2d2d2d;
+    }
+    
+    .table-row:hover {
+        background-color: #3d3d3d;
+    }
+    
+    .article-item:hover {
+        background-color: #3d3d3d;
+    }
+    
+    .footer {
+        background-color: #111111;
+    }
+}

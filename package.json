@@ -1,0 +1,104 @@
+{
+  "name": "senior-blog-cloudflare",
+  "version": "1.0.0",
+  "description": "银发时光 - 老年人专属博客与照片分享平台，完全免费部署在Cloudflare上",
+  "main": "workers/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:prod": "wrangler deploy --env production",
+    "preview": "wrangler pages deploy frontend --project-name=senior-blog",
+    "db:init": "wrangler d1 execute senior-blog-db --remote --file schema/init.sql",
+    "db:init:local": "wrangler d1 execute senior-blog-db --local --file schema/init.sql",
+    "db:reset": "wrangler d1 execute senior-blog-db --remote --file schema/reset.sql",
+    "secret:set": "wrangler secret put",
+    "secret:list": "wrangler secret list",
+    "r2:create": "wrangler r2 bucket create senior-blog-images",
+    "r2:list": "wrangler r2 bucket list",
+    "pages:create": "wrangler pages project create senior-blog",
+    "pages:deploy": "wrangler pages deploy frontend --project-name=senior-blog",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint workers/ --ext .js",
+    "format": "prettier --write \"workers/**/*.js\"",
+    "build": "echo 'No build step required'",
+    "start": "wrangler dev",
+    "clean": "rm -rf node_modules/.cache"
+  },
+  "keywords": [
+    "blog",
+    "photo-sharing",
+    "cloudflare",
+    "workers",
+    "d1",
+    "r2",
+    "wechat",
+    "senior",
+    "elderly",
+    "free",
+    "赚钱"
+  ],
+  "author": "银发时光团队",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/senior-blog-cloudflare.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/senior-blog-cloudflare/issues"
+  },
+  "homepage": "https://github.com/your-username/senior-blog-cloudflare#readme",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "dependencies": {
+    "hono": "^3.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20230115.0",
+    "eslint": "^8.0.0",
+    "prettier": "^2.0.0",
+    "typescript": "^5.0.0",
+    "wrangler": "^3.0.0"
+  },
+  "eslintConfig": {
+    "env": {
+      "browser": true,
+      "es2021": true,
+      "node": true
+    },
+    "extends": "eslint:recommended",
+    "parserOptions": {
+      "ecmaVersion": "latest",
+      "sourceType": "module"
+    },
+    "rules": {
+      "indent": ["error", 2],
+      "linebreak-style": ["error", "unix"],
+      "quotes": ["error", "single"],
+      "semi": ["error", "always"]
+    }
+  },
+  "prettier": {
+    "singleQuote": true,
+    "trailingComma": "es5",
+    "tabWidth": 2,
+    "semi": true
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "files": [
+    "workers/",
+    "frontend/",
+    "schema/",
+    "wrangler.toml",
+    "package.json",
+    "README.md"
+  ],
+  "workspaces": [
+    "workers/*"
+  ]
+}

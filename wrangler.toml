@@ -1,0 +1,177 @@
+# 银发时光 - Cloudflare Workers配置
+name = "senior-blog-api"
+main = "workers/index.js"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# 环境变量
+[vars]
+APP_NAME = "银发时光"
+APP_ENV = "production"
+APP_DEBUG = "false"
+APP_URL = "https://your-domain.pages.dev"
+
+# 生产环境配置
+[env.production]
+name = "senior-blog-api-prod"
+vars = { APP_ENV = "production", APP_DEBUG = "false" }
+
+# 预览环境配置
+[env.preview]
+name = "senior-blog-api-preview"
+vars = { APP_ENV = "development", APP_DEBUG = "true" }
+
+# D1数据库绑定
+[[d1_databases]]
+binding = "DB"
+database_name = "senior-blog-db"
+database_id = "your_database_id"  # 替换为你的数据库ID
+
+# R2存储绑定
+[[r2_buckets]]
+binding = "R2_BUCKET"
+bucket_name = "senior-blog-images"
+
+# KV存储绑定（可选）
+# [[kv_namespaces]]
+# binding = "KV"
+# id = "your_kv_namespace_id"
+
+# 环境变量（生产环境）
+[env.production.vars]
+APP_ENV = "production"
+APP_DEBUG = "false"
+
+# 密钥（通过wrangler secret设置）
+# 使用以下命令设置密钥：
+# wrangler secret put WECHAT_APPID
+# wrangler secret put WECHAT_APPSECRET
+# wrangler secret put JWT_SECRET
+# wrangler secret put R2_ACCESS_KEY_ID
+# wrangler secret put R2_SECRET_ACCESS_KEY
+
+# 构建命令
+[build]
+command = "npm install"
+
+# 观察文件变化
+[watch_dir]
+patterns = ["workers/**"]
+
+# 日志
+[observability]
+enabled = true
+
+# 部署配置
+[deploy]
+# 自动部署设置
+# compatibility_date = "2024-01-01"
+
+# 路由配置
+# routes = [
+#   { pattern = "api.your-domain.com/*", zone_name = "your-domain.com" }
+# ]
+
+# 自定义域名
+# [env.production]
+# routes = [
+#   { pattern = "api.your-domain.com/*", zone_name = "your-domain.com" }
+# ]
+
+# 安全配置
+[security]
+# 启用安全头部
+# headers = [
+#   "X-Content-Type-Options: nosniff",
+#   "X-Frame-Options: DENY",
+#   "X-XSS-Protection: 1; mode=block"
+# ]
+
+# 速率限制
+# [rate_limit]
+# enabled = true
+# requests = 100
+# interval = 900  # 15分钟
+
+# 缓存配置
+[cache]
+# 缓存TTL（秒）
+ttl = 3600
+
+# 启用缓存
+enabled = true
+
+# 缓存键
+# keys = ["url", "method", "header"]
+
+# 日志配置
+[log]
+# 日志级别
+level = "error"
+
+# 启用日志
+enabled = true
+
+# 日志格式
+# format = "json"
+
+# 分析配置
+[analytics]
+# 启用分析
+enabled = true
+
+# 自定义指标
+# metrics = ["requests", "bandwidth", "errors"]
+
+# 静态资源配置
+[site]
+# 静态资源目录
+bucket = "./frontend"
+
+# 包含文件
+# include = ["**/*"]
+
+# 排除文件
+# exclude = ["node_modules/**", ".git/**"]
+
+# 环境变量（开发环境）
+[env.development.vars]
+APP_ENV = "development"
+APP_DEBUG = "true"
+
+# 开发环境D1数据库
+# [[env.development.d1_databases]]
+# binding = "DB"
+# database_name = "senior-blog-db-dev"
+# database_id = "your_dev_database_id"
+
+# 开发环境R2存储
+# [[env.development.r2_buckets]]
+# binding = "R2_BUCKET"
+# bucket_name = "senior-blog-images-dev"
+
+# 测试配置
+[test]
+# 测试命令
+# command = "npm test"
+
+# 测试环境变量
+# [test.vars]
+# APP_ENV = "test"
+
+# 部署钩子
+# [hooks]
+# pre_deploy = ["npm run build"]
+# post_deploy = ["echo 'Deploy complete'"]
+
+# 环境变量（通过wrangler secret设置）
+# 使用以下命令设置：
+# wrangler secret put WECHAT_APPID --env production
+# wrangler secret put WECHAT_APPSECRET --env production
+# wrangler secret put JWT_SECRET --env production
+
+# 注意事项：
+# 1. 替换所有占位符（your_database_id等）为你的实际值
+# 2. 使用 `wrangler secret put` 命令设置敏感信息
+# 3. 确保Cloudflare账号有相应的权限
+# 4. 生产环境和开发环境使用不同的数据库和存储桶

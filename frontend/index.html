@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>银发时光 - 老年人专属博客</title>
+    <meta name="description" content="专为老年人设计的博客与照片分享平台，完全免费，微信友好，轻松赚钱">
+    <meta name="keywords" content="老年人博客,照片分享,微信博客,免费博客,赚钱博客">
+    
+    <!-- 微信分享优化 -->
+    <meta property="og:title" content="银发时光 - 老年人专属博客">
+    <meta property="og:description" content="记录生活点滴，分享人生智慧">
+    <meta property="og:image" content="https://your-domain.pages.dev/share.jpg">
+    <meta property="og:url" content="https://your-domain.pages.dev">
+    
+    <!-- 样式文件 -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- 字体图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 微信JS-SDK -->
+    <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>银发时光</h1>
+                <p>记录生活，分享智慧</p>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#" class="active" data-page="home"><i class="fas fa-home"></i> 首页</a></li>
+                    <li><a href="#" data-page="write"><i class="fas fa-edit"></i> 写文章</a></li>
+                    <li><a href="#" data-page="albums"><i class="fas fa-images"></i> 相册</a></li>
+                    <li><a href="#" data-page="profile"><i class="fas fa-user"></i> 个人中心</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <button id="loginBtn" class="btn btn-wechat">
+                    <i class="fab fa-weixin"></i> 微信登录
+                </button>
+                <div id="userAvatar" class="user-avatar hidden">
+                    <img src="assets/images/default-avatar.png" alt="用户头像">
+                    <span class="username">用户</span>
+                </div>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <!-- 首页内容 -->
+        <section id="homePage" class="page active">
+            <div class="container">
+                <!-- 欢迎横幅 -->
+                <div class="welcome-banner">
+                    <div class="welcome-text">
+                        <h2>欢迎来到银发时光</h2>
+                        <p>在这里，您可以分享生活点滴、记录美好回忆、结交志同道合的朋友</p>
+                        <button class="btn btn-primary" onclick="showPage('write')">
+                            <i class="fas fa-pen"></i> 开始写作
+                        </button>
+                    </div>
+                    <div class="welcome-image">
+                        <img src="assets/images/welcome-bg.jpg" alt="欢迎背景">
+                    </div>
+                </div>
+
+                <!-- 文章分类 -->
+                <div class="category-filter">
+                    <h3>文章分类</h3>
+                    <div class="category-tags">
+                        <button class="tag active" data-category="all">全部</button>
+                        <button class="tag" data-category="life">生活记录</button>
+                        <button class="tag" data-category="food">美食分享</button>
+                        <button class="tag" data-category="travel">旅行见闻</button>
+                        <button class="tag" data-category="health">健康养生</button>
+                        <button class="tag" data-category="memory">回忆录</button>
+                        <button class="tag" data-category="hobby">兴趣爱好</button>
+                    </div>
+                </div>
+
+                <!-- 文章列表 -->
+                <div class="articles-grid">
+                    <div class="article-card" data-category="life">
+                        <div class="article-image">
+                            <img src="assets/images/sample1.jpg" alt="文章图片">
+                            <span class="category">生活记录</span>
+                        </div>
+                        <div class="article-content">
+                            <h3><a href="#">我的退休生活第一天</a></h3>
+                            <p class="excerpt">今天正式退休了，感觉既轻松又有些不习惯。早上睡到自然醒，然后去公园散步...</p>
+                            <div class="article-meta">
+                                <span class="author"><i class="fas fa-user"></i> 王爷爷</span>
+                                <span class="date"><i class="fas fa-calendar"></i> 2024-01-15</span>
+                                <span class="views"><i class="fas fa-eye"></i> 1,234</span>
+                            </div>
+                            <div class="article-actions">
+                                <button class="btn-like"><i class="fas fa-heart"></i> 128</button>
+                                <button class="btn-comment"><i class="fas fa-comment"></i> 32</button>
+                                <button class="btn-share"><i class="fas fa-share"></i> 分享</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card" data-category="food">
+                        <div class="article-image">
+                            <img src="assets/images/sample2.jpg" alt="文章图片">
+                            <span class="category">美食分享</span>
+                        </div>
+                        <div class="article-content">
+                            <h3><a href="#">奶奶的红烧肉秘方</a></h3>
+                            <p class="excerpt">这道红烧肉是我奶奶传下来的，已经做了50年了。关键是要用冰糖炒色，小火慢炖...</p>
+                            <div class="article-meta">
+                                <span class="author"><i class="fas fa-user"></i> 李奶奶</span>
+                                <span class="date"><i class="fas fa-calendar"></i> 2024-01-12</span>
+                                <span class="views"><i class="fas fa-eye"></i> 2,567</span>
+                            </div>
+                            <div class="article-actions">
+                                <button class="btn-like"><i class="fas fa-heart"></i> 256</button>
+                                <button class="btn-comment"><i class="fas fa-comment"></i> 45</button>
+                                <button class="btn-share"><i class="fas fa-share"></i> 分享</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="article-card" data-category="travel">
+                        <div class="article-image">
+                            <img src="assets/images/sample3.jpg" alt="文章图片">
+                            <span class="category">旅行见闻</span>
+                        </div>
+                        <div class="article-content">
+                            <h3><a href="#">北京胡同里的老故事</a></h3>
+                            <p class="excerpt">走进南锣鼓巷，仿佛穿越了时空。这些古老的胡同见证了北京几百年的历史变迁...</p>
+                            <div class="article-meta">
+                                <span class="author"><i class="fas fa-user"></i> 张爷爷</span>
+                                <span class="date"><i class="fas fa-calendar"></i> 2024-01-10</span>
+                                <span class="views"><i class="fas fa-eye"></i> 1,890</span>
+                            </div>
+                            <div class="article-actions">
+                                <button class="btn-like"><i class="fas fa-heart"></i> 189</button>
+                                <button class="btn-comment"><i class="fas fa-comment"></i> 28</button>
+                                <button class="btn-share"><i class="fas fa-share"></i> 分享</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 加载更多 -->
+                <div class="load-more">
+                    <button class="btn btn-secondary" id="loadMoreBtn">
+                        <i class="fas fa-sync-alt"></i> 加载更多文章
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 写文章页面 -->
+        <section id="writePage" class="page">
+            <div class="container">
+                <div class="write-container">
+                    <div class="write-header">
+                        <h2><i class="fas fa-edit"></i> 写新文章</h2>
+                        <div class="write-actions">
+                            <button class="btn btn-secondary" id="saveDraftBtn">
+                                <i class="fas fa-save"></i> 保存草稿
+                            </button>
+                            <button class="btn btn-primary" id="publishBtn">
+                                <i class="fas fa-paper-plane"></i> 发布文章
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="write-form">
+                        <div class="form-group">
+                            <label for="articleTitle">文章标题</label>
+                            <input type="text" id="articleTitle" placeholder="请输入文章标题" class="input-large">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="articleCategory">文章分类</label>
+                            <select id="articleCategory" class="input-large">
+                                <option value="">请选择分类</option>
+                                <option value="life">生活记录</option>
+                                <option value="food">美食分享</option>
+                                <option value="travel">旅行见闻</option>
+                                <option value="health">健康养生</option>
+                                <option value="memory">回忆录</option>
+                                <option value="hobby">兴趣爱好</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="articleContent">文章内容</label>
+                            <div class="editor-toolbar">
+                                <button class="toolbar-btn" title="加粗"><i class="fas fa-bold"></i></button>
+                                <button class="toolbar-btn" title="斜体"><i class="fas fa-italic"></i></button>
+                                <button class="toolbar-btn" title="下划线"><i class="fas fa-underline"></i></button>
+                                <button class="toolbar-btn" title="标题"><i class="fas fa-heading"></i></button>
+                                <button class="toolbar-btn" title="列表"><i class="fas fa-list-ul"></i></button>
+                                <button class="toolbar-btn" title="插入图片"><i class="fas fa-image"></i></button>
+                                <button class="toolbar-btn" title="插入链接"><i class="fas fa-link"></i></button>
+                                <button class="toolbar-btn" title="语音输入"><i class="fas fa-microphone"></i></button>
+                            </div>
+                            <textarea id="articleContent" placeholder="请输入文章内容，支持插入图片..." rows="15"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>文章封面</label>
+                            <div class="image-upload">
+                                <div class="upload-area" id="coverUpload">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>点击或拖拽上传封面图片</p>
+                                    <span>支持 JPG、PNG 格式，最大 5MB</span>
+                                </div>
+                                <div class="image-preview" id="coverPreview">
+                                    <img src="" alt="封面预览">
+                                    <button class="remove-image"><i class="fas fa-times"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>文章设置</label>
+                            <div class="settings-grid">
+                                <div class="setting-item">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="allowComments" checked>
+                                        <span class="checkmark"></span>
+                                        允许评论
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="isPublic" checked>
+                                        <span class="checkmark"></span>
+                                        公开文章
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="isPaid">
+                                        <span class="checkmark"></span>
+                                        付费内容
+                                    </label>
+                                </div>
+                                <div class="setting-item" id="priceSetting" style="display: none;">
+                                    <label for="articlePrice">价格（元）</label>
+                                    <input type="number" id="articlePrice" min="0" step="0.01" placeholder="0.00">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>分享设置</label>
+                            <div class="share-settings">
+                                <div class="share-preview">
+                                    <div class="share-card">
+                                        <div class="share-image">
+                                            <img src="assets/images/share-default.jpg" alt="分享预览">
+                                        </div>
+                                        <div class="share-content">
+                                            <h4 id="shareTitle">文章标题将显示在这里</h4>
+                                            <p id="shareDesc">文章摘要将显示在这里...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="share-options">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="shareToWechat" checked>
+                                        <span class="checkmark"></span>
+                                        允许分享到微信
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="shareToMoments" checked>
+                                        <span class="checkmark"></span>
+                                        允许分享到朋友圈
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 相册页面 -->
+        <section id="albumsPage" class="page">
+            <div class="container">
+                <div class="albums-header">
+                    <h2><i class="fas fa-images"></i> 我的相册</h2>
+                    <button class="btn btn-primary" id="createAlbumBtn">
+                        <i class="fas fa-plus"></i> 创建新相册
+                    </button>
+                </div>
+                
+                <div class="albums-grid">
+                    <div class="album-card">
+                        <div class="album-cover">
+                            <img src="assets/images/album1.jpg" alt="相册封面">
+                            <span class="photo-count">24张</span>
+                        </div>
+                        <div class="album-info">
+                            <h3>家庭聚会</h3>
+                            <p>2024年春节全家福</p>
+                            <span class="album-date">2024-01-20</span>
+                        </div>
+                    </div>
+                    
+                    <div class="album-card">
+                        <div class="album-cover">
+                            <img src="assets/images/album2.jpg" alt="相册封面">
+                            <span class="photo-count">18张</span>
+                        </div>
+                        <div class="album-info">
+                            <h3>旅行纪念</h3>
+                            <p>北京三日游照片</p>
+                            <span class="album-date">2024-01-15</span>
+                        </div>
+                    </div>
+                    
+                    <div class="album-card">
+                        <div class="album-cover">
+                            <img src="assets/images/album3.jpg" alt="相册封面">
+                            <span class="photo-count">36张</span>
+                        </div>
+                        <div class="album-info">
+                            <h3>美食记录</h3>
+                            <p>我的拿手菜合集</p>
+                            <span class="album-date">2024-01-10</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 上传照片区域 -->
+                <div class="photo-upload">
+                    <h3>上传新照片</h3>
+                    <div class="upload-grid">
+                        <div class="upload-item">
+                            <div class="upload-placeholder">
+                                <i class="fas fa-plus"></i>
+                                <span>添加照片</span>
+                            </div>
+                        </div>
+                        <div class="upload-item">
+                            <div class="upload-placeholder">
+                                <i class="fas fa-plus"></i>
+                                <span>添加照片</span>
+                            </div>
+                        </div>
+                        <div class="upload-item">
+                            <div class="upload-placeholder">
+                                <i class="fas fa-plus"></i>
+                                <span>添加照片</span>
+                            </div>
+                        </div>
+                        <div class="upload-item">
+                            <div class="upload-placeholder">
+                                <i class="fas fa-plus"></i>
+                                <span>添加照片</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="uploadPhotosBtn">
+                        <i class="fas fa-upload"></i> 上传照片
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 个人中心页面 -->
+        <section id="profilePage" class="page">
+            <div class="container">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <img src="assets/images/default-avatar.png" alt="用户头像">
+                        <button class="btn-edit-avatar"><i class="fas fa-camera"></i></button>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profileName">用户名</h2>
+                        <p id="profileBio">这个人很懒，什么都没留下...</p>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span class="stat-number">128</span>
+                                <span class="stat-label">文章</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">1,234</span>
+                                <span class="stat-label">粉丝</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">5,678</span>
+                                <span class="stat-label">获赞</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-tabs">
+                    <button class="tab-btn active" data-tab="myArticles">我的文章</button>
+                    <button class="tab-btn" data-tab="myAlbums">我的相册</button>
+                    <button class="tab-btn" data-tab="myIncome">我的收入</button>
+                    <button class="tab-btn" data-tab="settings">设置</button>
+                </div>
+                
+                <div class="tab-content active" id="myArticles">
+                    <div class="articles-list">
+                        <div class="article-item">
+                            <div class="article-thumbnail">
+                                <img src="assets/images/sample1.jpg" alt="文章图片">
+                            </div>
+                            <div class="article-info">
+                                <h3><a href="#">我的退休生活第一天</a></h3>
+                                <p class="article-meta">
+                                    <span>2024-01-15</span>
+                                    <span>阅读 1,234</span>
+                                    <span>点赞 128</span>
+                                </p>
+                            </div>
+                            <div class="article-actions">
+                                <button class="btn-edit" title="编辑"><i class="fas fa-edit"></i></button>
+                                <button class="btn-delete" title="删除"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div class="article-item">
+                            <div class="article-thumbnail">
+                                <img src="assets/images/sample2.jpg" alt="文章图片">
+                            </div>
+                            <div class="article-info">
+                                <h3><a href="#">奶奶的红烧肉秘方</a></h3>
+                                <p class="article-meta">
+                                    <span>2024-01-12</span>
+                                    <span>阅读 2,567</span>
+                                    <span>点赞 256</span>
+                                </p>
+                            </div>
+                            <div class="article-actions">
+                                <button class="btn-edit" title="编辑"><i class="fas fa-edit"></i></button>
+                                <button class="btn-delete" title="删除"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="myIncome">
+                    <div class="income-dashboard">
+                        <div class="income-summary">
+                            <div class="income-card">
+                                <h3>本月收入</h3>
+                                <p class="income-amount">¥ 1,234.56</p>
+                                <span class="income-change positive">+12.5%</span>
+                            </div>
+                            <div class="income-card">
+                                <h3>累计收入</h3>
+                                <p class="income-amount">¥ 12,345.67</p>
+                                <span class="income-change">总收入</span>
+                            </div>
+                            <div class="income-card">
+                                <h3>可提现</h3>
+                                <p class="income-amount">¥ 1,000.00</p>
+                                <button class="btn btn-primary btn-small">提现</button>
+                            </div>
+                        </div>
+                        
+                        <div class="income-details">
+                            <h3>收入明细</h3>
+                            <div class="income-table">
+                                <div class="table-header">
+                                    <span>日期</span>
+                                    <span>类型</span>
+                                    <span>金额</span>
+                                    <span>状态</span>
+                                </div>
+                                <div class="table-row">
+                                    <span>2024-01-15</span>
+                                    <span>广告收入</span>
+                                    <span>¥ 45.67</span>
+                                    <span class="status completed">已到账</span>
+                                </div>
+                                <div class="table-row">
+                                    <span>2024-01-14</span>
+                                    <span>赞赏收入</span>
+                                    <span>¥ 20.00</span>
+                                    <span class="status completed">已到账</span>
+                                </div>
+                                <div class="table-row">
+                                    <span>2024-01-13</span>
+                                    <span>付费内容</span>
+                                    <span>¥ 50.00</span>
+                                    <span class="status pending">处理中</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="income-charts">
+                            <h3>收入趋势</h3>
+                            <div class="chart-container">
+                                <canvas id="incomeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="settings">
+                    <div class="settings-form">
+                        <h3>个人设置</h3>
+                        <div class="form-group">
+                            <label for="settingName">昵称</label>
+                            <input type="text" id="settingName" value="用户名">
+                        </div>
+                        <div class="form-group">
+                            <label for="settingBio">个人简介</label>
+                            <textarea id="settingBio" rows="3">这个人很懒，什么都没留下...</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>字体大小</label>
+                            <div class="font-size-control">
+                                <button class="btn-font-size" data-size="small">小</button>
+                                <button class="btn-font-size active" data-size="medium">中</button>
+                                <button class="btn-font-size" data-size="large">大</button>
+                                <button class="btn-font-size" data-size="xlarge">特大</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>主题颜色</label>
+                            <div class="theme-colors">
+                                <button class="color-btn active" data-color="blue" style="background-color: #3498db;"></button>
+                                <button class="color-btn" data-color="green" style="background-color: #2ecc71;"></button>
+                                <button class="color-btn" data-color="red" style="background-color: #e74c3c;"></button>
+                                <button class="color-btn" data-color="purple" style="background-color: #9b59b6;"></button>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary">保存设置</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部信息 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>银发时光</h3>
+                    <p>专为老年人设计的博客与照片分享平台</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-qq"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="#">首页</a></li>
+                        <li><a href="#">写文章</a></li>
+                        <li><a href="#">相册</a></li>
+                        <li><a href="#">个人中心</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>帮助支持</h3>
+                    <ul>
+                        <li><a href="#">使用教程</a></li>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">联系客服</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>收入相关</h3>
+                    <ul>
+                        <li><a href="#">如何赚钱</a></li>
+                        <li><a href="#">收入提现</a></li>
+                        <li><a href="#">税务说明</a></li>
+                        <li><a href="#">收入统计</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 银发时光 - 老年人专属博客平台 | 完全免费 | 轻松赚钱</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 登录模态框 -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>微信登录</h3>
+                <button class="modal-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="wechat-login">
+                    <div class="qrcode-container">
+                        <img src="assets/images/qrcode-placeholder.png" alt="登录二维码">
+                        <p>请使用微信扫描二维码登录</p>
+                    </div>
+                    <div class="login-tips">
+                        <p>1. 打开微信</p>
+                        <p>2. 点击右上角"+"号</p>
+                        <p>3. 选择"扫一扫"</p>
+                        <p>4. 扫描上方二维码</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 分享模态框 -->
+    <div class="modal" id="shareModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>分享文章</h3>
+                <button class="modal-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="share-options">
+                    <button class="share-option" data-type="wechat">
+                        <i class="fab fa-weixin"></i>
+                        <span>分享给朋友</span>
+                    </button>
+                    <button class="share-option" data-type="moments">
+                        <i class="fab fa-weixin"></i>
+                        <span>分享到朋友圈</span>
+                    </button>
+                    <button class="share-option" data-type="qq">
+                        <i class="fab fa-qq"></i>
+                        <span>分享到QQ</span>
+                    </button>
+                    <button class="share-option" data-type="weibo">
+                        <i class="fab fa-weibo"></i>
+                        <span>分享到微博</span>
+                    </button>
+                    <button class="share-option" data-type="link">
+                        <i class="fas fa-link"></i>
+                        <span>复制链接</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript文件 -->
+    <script src="js/app.js"></script>
+    <script src="js/wechat.js"></script>
+    <script src="js/chart.js"></script>
+</body>
+</html>
